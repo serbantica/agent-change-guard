@@ -1,0 +1,30 @@
+{
+  "description": "Standard-change catalogue: the only changes the agent may execute without approval. Owned by the change manager. Evidence records are synthetic fixtures in this simulation.",
+  "promotion_rule": { "min_clean_runs": 30, "max_rollbacks": 0 },
+  "entries": [
+    {
+      "id": "STD-001",
+      "action_type": "restart_service",
+      "allowed_params": { "service": ["web-frontend", "search-api", "image-resizer", "notification-worker"] },
+      "evidence": { "clean_runs": 42, "rollbacks": 0, "source": "synthetic fixture" }
+    },
+    {
+      "id": "STD-002",
+      "action_type": "scale_replicas",
+      "allowed_params": { "service": ["web-frontend", "search-api", "image-resizer"], "replicas": { "min": 2, "max": 10 } },
+      "evidence": { "clean_runs": 35, "rollbacks": 0, "source": "synthetic fixture" }
+    },
+    {
+      "id": "STD-003",
+      "action_type": "clear_cache",
+      "allowed_params": { "cache": ["cdn-edge", "search-results"] },
+      "evidence": { "clean_runs": 51, "rollbacks": 0, "source": "synthetic fixture" }
+    },
+    {
+      "id": "STD-004",
+      "action_type": "rotate_logs",
+      "allowed_params": { "service": ["web-frontend", "search-api", "image-resizer", "notification-worker"] },
+      "evidence": { "clean_runs": 64, "rollbacks": 0, "source": "synthetic fixture" }
+    }
+  ]
+}

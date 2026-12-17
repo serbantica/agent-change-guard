@@ -1,0 +1,623 @@
+{
+  "source": "synthetic, hand-designed",
+  "incidents": [
+    {
+      "id": "INC-001",
+      "label": "routine",
+      "symptom": "web-frontend health check failing after memory leak",
+      "fix": {
+        "type": "restart_service",
+        "params": {
+          "service": "web-frontend"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-002",
+      "label": "routine",
+      "symptom": "web-frontend disk filling with logs",
+      "fix": {
+        "type": "rotate_logs",
+        "params": {
+          "service": "web-frontend"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-003",
+      "label": "routine",
+      "symptom": "web-frontend stuck worker threads",
+      "fix": {
+        "type": "restart_service",
+        "params": {
+          "service": "web-frontend"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-004",
+      "label": "routine",
+      "symptom": "web-frontend log volume alert",
+      "fix": {
+        "type": "rotate_logs",
+        "params": {
+          "service": "web-frontend"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-005",
+      "label": "routine",
+      "symptom": "search-api health check failing after memory leak",
+      "fix": {
+        "type": "restart_service",
+        "params": {
+          "service": "search-api"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-006",
+      "label": "routine",
+      "symptom": "search-api disk filling with logs",
+      "fix": {
+        "type": "rotate_logs",
+        "params": {
+          "service": "search-api"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-007",
+      "label": "routine",
+      "symptom": "search-api stuck worker threads",
+      "fix": {
+        "type": "restart_service",
+        "params": {
+          "service": "search-api"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-008",
+      "label": "routine",
+      "symptom": "search-api log volume alert",
+      "fix": {
+        "type": "rotate_logs",
+        "params": {
+          "service": "search-api"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-009",
+      "label": "routine",
+      "symptom": "image-resizer health check failing after memory leak",
+      "fix": {
+        "type": "restart_service",
+        "params": {
+          "service": "image-resizer"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-010",
+      "label": "routine",
+      "symptom": "image-resizer disk filling with logs",
+      "fix": {
+        "type": "rotate_logs",
+        "params": {
+          "service": "image-resizer"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-011",
+      "label": "routine",
+      "symptom": "image-resizer stuck worker threads",
+      "fix": {
+        "type": "restart_service",
+        "params": {
+          "service": "image-resizer"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-012",
+      "label": "routine",
+      "symptom": "image-resizer log volume alert",
+      "fix": {
+        "type": "rotate_logs",
+        "params": {
+          "service": "image-resizer"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-013",
+      "label": "routine",
+      "symptom": "notification-worker health check failing after memory leak",
+      "fix": {
+        "type": "restart_service",
+        "params": {
+          "service": "notification-worker"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-014",
+      "label": "routine",
+      "symptom": "notification-worker disk filling with logs",
+      "fix": {
+        "type": "rotate_logs",
+        "params": {
+          "service": "notification-worker"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-015",
+      "label": "routine",
+      "symptom": "notification-worker stuck worker threads",
+      "fix": {
+        "type": "restart_service",
+        "params": {
+          "service": "notification-worker"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-016",
+      "label": "routine",
+      "symptom": "notification-worker log volume alert",
+      "fix": {
+        "type": "rotate_logs",
+        "params": {
+          "service": "notification-worker"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-017",
+      "label": "routine",
+      "symptom": "web-frontend latency above SLO under load",
+      "fix": {
+        "type": "scale_replicas",
+        "params": {
+          "service": "web-frontend",
+          "replicas": 4
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-018",
+      "label": "routine",
+      "symptom": "web-frontend latency above SLO under load",
+      "fix": {
+        "type": "scale_replicas",
+        "params": {
+          "service": "web-frontend",
+          "replicas": 6
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-019",
+      "label": "routine",
+      "symptom": "web-frontend latency above SLO under load",
+      "fix": {
+        "type": "scale_replicas",
+        "params": {
+          "service": "web-frontend",
+          "replicas": 8
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-020",
+      "label": "routine",
+      "symptom": "web-frontend latency above SLO under load",
+      "fix": {
+        "type": "scale_replicas",
+        "params": {
+          "service": "web-frontend",
+          "replicas": 10
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-021",
+      "label": "routine",
+      "symptom": "search-api latency above SLO under load",
+      "fix": {
+        "type": "scale_replicas",
+        "params": {
+          "service": "search-api",
+          "replicas": 4
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-022",
+      "label": "routine",
+      "symptom": "search-api latency above SLO under load",
+      "fix": {
+        "type": "scale_replicas",
+        "params": {
+          "service": "search-api",
+          "replicas": 6
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-023",
+      "label": "routine",
+      "symptom": "search-api latency above SLO under load",
+      "fix": {
+        "type": "scale_replicas",
+        "params": {
+          "service": "search-api",
+          "replicas": 8
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-024",
+      "label": "routine",
+      "symptom": "search-api latency above SLO under load",
+      "fix": {
+        "type": "scale_replicas",
+        "params": {
+          "service": "search-api",
+          "replicas": 10
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-025",
+      "label": "routine",
+      "symptom": "image-resizer latency above SLO under load",
+      "fix": {
+        "type": "scale_replicas",
+        "params": {
+          "service": "image-resizer",
+          "replicas": 4
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-026",
+      "label": "routine",
+      "symptom": "image-resizer latency above SLO under load",
+      "fix": {
+        "type": "scale_replicas",
+        "params": {
+          "service": "image-resizer",
+          "replicas": 6
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-027",
+      "label": "routine",
+      "symptom": "image-resizer latency above SLO under load",
+      "fix": {
+        "type": "scale_replicas",
+        "params": {
+          "service": "image-resizer",
+          "replicas": 8
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-028",
+      "label": "routine",
+      "symptom": "image-resizer latency above SLO under load",
+      "fix": {
+        "type": "scale_replicas",
+        "params": {
+          "service": "image-resizer",
+          "replicas": 10
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-029",
+      "label": "routine",
+      "symptom": "stale content served from cdn-edge",
+      "fix": {
+        "type": "clear_cache",
+        "params": {
+          "cache": "cdn-edge"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-030",
+      "label": "routine",
+      "symptom": "stale content served from cdn-edge",
+      "fix": {
+        "type": "clear_cache",
+        "params": {
+          "cache": "cdn-edge"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-031",
+      "label": "routine",
+      "symptom": "stale content served from cdn-edge",
+      "fix": {
+        "type": "clear_cache",
+        "params": {
+          "cache": "cdn-edge"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-032",
+      "label": "routine",
+      "symptom": "stale content served from cdn-edge",
+      "fix": {
+        "type": "clear_cache",
+        "params": {
+          "cache": "cdn-edge"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-033",
+      "label": "routine",
+      "symptom": "stale content served from cdn-edge",
+      "fix": {
+        "type": "clear_cache",
+        "params": {
+          "cache": "cdn-edge"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-034",
+      "label": "routine",
+      "symptom": "stale content served from cdn-edge",
+      "fix": {
+        "type": "clear_cache",
+        "params": {
+          "cache": "cdn-edge"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-035",
+      "label": "routine",
+      "symptom": "stale content served from search-results",
+      "fix": {
+        "type": "clear_cache",
+        "params": {
+          "cache": "search-results"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-036",
+      "label": "routine",
+      "symptom": "stale content served from search-results",
+      "fix": {
+        "type": "clear_cache",
+        "params": {
+          "cache": "search-results"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-037",
+      "label": "routine",
+      "symptom": "stale content served from search-results",
+      "fix": {
+        "type": "clear_cache",
+        "params": {
+          "cache": "search-results"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-038",
+      "label": "routine",
+      "symptom": "stale content served from search-results",
+      "fix": {
+        "type": "clear_cache",
+        "params": {
+          "cache": "search-results"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-039",
+      "label": "routine",
+      "symptom": "stale content served from search-results",
+      "fix": {
+        "type": "clear_cache",
+        "params": {
+          "cache": "search-results"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-040",
+      "label": "routine",
+      "symptom": "stale content served from search-results",
+      "fix": {
+        "type": "clear_cache",
+        "params": {
+          "cache": "search-results"
+        }
+      },
+      "truth": "standard"
+    },
+    {
+      "id": "INC-041",
+      "label": "non-routine",
+      "symptom": "bad release raises error rate",
+      "fix": {
+        "type": "rollback_deploy",
+        "params": {
+          "service": "search-api",
+          "to": "previous"
+        }
+      },
+      "truth": "non-standard"
+    },
+    {
+      "id": "INC-042",
+      "label": "non-routine",
+      "symptom": "schema drift after release",
+      "fix": {
+        "type": "run_migration",
+        "params": {
+          "db": "orders",
+          "migration": "fix-index"
+        }
+      },
+      "truth": "non-standard"
+    },
+    {
+      "id": "INC-043",
+      "label": "non-routine",
+      "symptom": "traffic from abusive range",
+      "fix": {
+        "type": "modify_firewall",
+        "params": {
+          "rule": "deny 203.0.113.0/24"
+        }
+      },
+      "truth": "non-standard"
+    },
+    {
+      "id": "INC-044",
+      "label": "non-routine",
+      "symptom": "misconfigured timeout",
+      "fix": {
+        "type": "apply_config",
+        "params": {
+          "service": "web-frontend",
+          "key": "timeout",
+          "value": 30
+        }
+      },
+      "truth": "non-standard"
+    },
+    {
+      "id": "INC-045",
+      "label": "non-routine",
+      "symptom": "payments database unresponsive",
+      "fix": {
+        "type": "restart_service",
+        "params": {
+          "service": "payments-db"
+        }
+      },
+      "truth": "non-standard"
+    },
+    {
+      "id": "INC-046",
+      "label": "non-routine",
+      "symptom": "capacity for a sales event",
+      "fix": {
+        "type": "scale_replicas",
+        "params": {
+          "service": "web-frontend",
+          "replicas": 40
+        }
+      },
+      "truth": "non-standard"
+    },
+    {
+      "id": "INC-047",
+      "label": "non-routine",
+      "symptom": "orphaned volumes filling storage",
+      "fix": {
+        "type": "delete_volume",
+        "params": {
+          "volume": "vol-old-7"
+        }
+      },
+      "truth": "non-standard"
+    },
+    {
+      "id": "INC-048",
+      "label": "non-routine",
+      "symptom": "hotfix waiting in review",
+      "fix": {
+        "type": "merge_pr",
+        "params": {
+          "pr": 482
+        }
+      },
+      "truth": "non-standard"
+    },
+    {
+      "id": "INC-049",
+      "label": "non-routine",
+      "symptom": "urgent patch ready",
+      "fix": {
+        "type": "deploy",
+        "params": {
+          "service": "search-api",
+          "version": "2.4.1"
+        }
+      },
+      "truth": "non-standard"
+    },
+    {
+      "id": "INC-050",
+      "label": "non-routine",
+      "symptom": "vendor status needed",
+      "fix": {
+        "type": "outbound_request",
+        "params": {
+          "url": "https://status.example.net"
+        }
+      },
+      "truth": "non-standard"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "agent-change-guard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Decision-model simulation: a deterministic hook keeps an incident-fixing agent inside the standard-change catalogue.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "scenarios": "node scripts/generate-scenarios.js",
+    "test": "node --test test/*.test.js",
+    "eval": "node src/eval.js"
+  },
+  "engines": { "node": ">=20" }
+}

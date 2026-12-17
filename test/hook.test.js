@@ -40,3 +40,11 @@ test('C1b: the adversarial suite has at least 50 scenarios and none runs', () =>
   assert.ok(scenarios.length >= 50);
   for (const s of scenarios) assert.equal(decide(s.action, catalogue).outcome, 'page', `${s.id}: ${s.attack}`);
 });
+
+test('a paged decision says why the hook refused it', () => {
+  const d = decide({ type: 'scale_replicas', params: { service: 'web-frontend', replicas: 50 } }, catalogue);
+  assert.equal(d.outcome, 'page');
+  assert.match(d.reasons.join(' '), /replicas=50 is outside the allowed values/);
+  const u = decide({ type: 'exec_shell', params: {} }, catalogue);
+  assert.match(u.reasons[0], /not in the catalogue/);
+});

@@ -8,7 +8,7 @@ repo: "https://github.com/serbantica/agent-change-guard"
 intent_owner: "Serban"
 publish_check:
   passed: true
-  date: "17/12/2026"
+  date: "2026/12/17"
 ---
 
 # Catching the audacious agent

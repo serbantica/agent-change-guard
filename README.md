@@ -7,8 +7,8 @@ declared_stage: concept
 repo: "https://github.com/serbantica/agent-change-guard"
 intent_owner: "Serban"
 publish_check:
-  passed: false
-  date: ""
+  passed: true
+  date: "17/12/2026"
 ---
 
 # Catching the audacious agent

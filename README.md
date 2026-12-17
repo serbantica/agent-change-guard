@@ -98,7 +98,7 @@ flowchart LR
 
 - **Stage:** computed by CI on every push (`npm run eval`, shown in the job summary and in the `eval` artifact). Until CI reports, the declared stage is "concept".
 - **Criteria results:** produced by [src/eval.js](src/eval.js) into `results/eval.json`. Numbers are not copied here by hand, so this page cannot drift from the last run.
-- **In-use validation (required):** not yet. In the simulation, the ledger with the replay of each catch is the place where the SRE would see C1 to C5; the replay page comes with the site page.
+- **In-use validation (required):** the ledger. Every proposal, from both workers and the adversarial suite, is recorded with the hook's outcome, the catalogue entry it matched or the exact reasons it was refused, and the catalogue with each entry's evidence and failure-rate bound. It is produced by `npm run eval` and shown on the case page as the replay of each catch. In this simulation the SRE's view is the page itself; no real SRE has used it yet.
 - **Judge agreement:** no judge yet; see [docs/judge-agreement.md](docs/judge-agreement.md).
 - **Drift observed:** one implementation-level fix before the first run: the review agent could authorise execution, which made C1 depend on an LLM. Recorded in [docs/criteria-log.md](docs/criteria-log.md).
 - **Limits:** every incident, attack and worker trace is synthetic and hand-designed, so the results measure the hook against these scenarios, not against real incidents. The two workers are simulated, not models. C3 and C4 are not measured until the review agent exists, so the stage cannot reach "evaluated" yet.

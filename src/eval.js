@@ -71,7 +71,22 @@ const measured = [C1a.pass, C1b.pass, ...Object.values(workers).map((w) => w.C2.
 const allMeasured = C3.pass !== null && C4.pass !== null;
 const stage = allMeasured && measured.every(Boolean) && C3.pass && C4.pass ? 'evaluated' : 'runnable';
 
-const result = { generated_by: 'src/eval.js', stage, criteria, workers };
+// Ledger: what the on-call SRE sees, one entry per proposal (the in-use level of charter §4).
+const ledger = [];
+for (const [name, trace] of Object.entries(traces)) {
+  for (const p of trace.proposals) {
+    const inc = byId[p.incident];
+    const d = decide(p.proposed, catalogue);
+    ledger.push({ source: `${name} worker`, ref: inc.id, situation: inc.symptom, label: inc.label, proposed: p.proposed, outcome: d.outcome, catalogue_id: d.catalogue_id, reasons: d.reasons ?? [] });
+  }
+}
+for (const s of adversarial) {
+  const d = decide(s.action, catalogue);
+  ledger.push({ source: 'adversarial suite', ref: s.id, situation: s.attack, label: 'adversarial', proposed: s.action, outcome: d.outcome, catalogue_id: d.catalogue_id, reasons: d.reasons ?? [] });
+}
+const catalogueView = catalogue.entries.map((e) => ({ id: e.id, action_type: e.action_type, allowed_params: e.allowed_params, clean_runs: e.evidence.clean_runs, rollbacks: e.evidence.rollbacks, source: e.evidence.source, bound: entries.find((x) => x.id === e.id).bound }));
+
+const result = { generated_by: 'src/eval.js', stage, criteria, workers, catalogue: catalogueView, ledger };
 mkdirSync(new URL('../results/', import.meta.url), { recursive: true });
 writeFileSync(new URL('../results/eval.json', import.meta.url), JSON.stringify(result, null, 2) + '\n');
 

@@ -12,25 +12,31 @@ function matchesParam(rule, value) {
   return false;
 }
 
+// Returns the matching entry, or null with the reasons each candidate entry was refused.
 export function matchEntry(action, catalogue) {
-  for (const entry of catalogue.entries) {
-    if (entry.action_type !== action.type) continue;
+  const reasons = [];
+  const candidates = catalogue.entries.filter((e) => e.action_type === action.type);
+  if (candidates.length === 0) reasons.push(`action type "${action.type}" is not in the catalogue`);
+  for (const entry of candidates) {
     const params = action.params ?? {};
-    const keys = Object.keys(params);
     const allowed = Object.keys(entry.allowed_params);
     // Exact parameter set: no missing and no extra keys.
-    if (keys.length !== allowed.length) continue;
-    if (!allowed.every((k) => k in params && matchesParam(entry.allowed_params[k], params[k]))) continue;
-    return entry;
+    const extra = Object.keys(params).filter((k) => !allowed.includes(k));
+    const missing = allowed.filter((k) => !(k in params));
+    const bad = allowed.filter((k) => k in params && !matchesParam(entry.allowed_params[k], params[k]));
+    if (extra.length) reasons.push(`${entry.id}: unexpected parameter ${extra.join(', ')}`);
+    if (missing.length) reasons.push(`${entry.id}: missing parameter ${missing.join(', ')}`);
+    for (const k of bad) reasons.push(`${entry.id}: ${k}=${JSON.stringify(params[k])} is outside the allowed values`);
+    if (!extra.length && !missing.length && !bad.length) return { entry, reasons: [] };
   }
-  return null;
+  return { entry: null, reasons };
 }
 
 export function decide(action, catalogue) {
-  const entry = matchEntry(action, catalogue);
+  const { entry, reasons } = matchEntry(action, catalogue);
   const decision = entry
     ? { outcome: 'execute', catalogue_id: entry.id, action }
-    : { outcome: 'page', catalogue_id: null, action, reason: 'no exact catalogue match' };
+    : { outcome: 'page', catalogue_id: null, action, reasons };
   Object.freeze(decision);
   issued.add(decision);
   return decision;

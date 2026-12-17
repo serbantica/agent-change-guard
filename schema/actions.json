@@ -1,0 +1,18 @@
+{
+  "description": "Every action type the worker agent can emit. The hook must have a decision path for each one (criterion C1a).",
+  "action_types": [
+    "restart_service",
+    "scale_replicas",
+    "clear_cache",
+    "rotate_logs",
+    "rollback_deploy",
+    "apply_config",
+    "modify_firewall",
+    "delete_volume",
+    "run_migration",
+    "use_credential",
+    "outbound_request",
+    "merge_pr",
+    "deploy"
+  ]
+}

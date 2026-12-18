@@ -1,0 +1,17 @@
+{
+  "description": "Output of the review agent: the change request the on-call SRE receives with every page. Used as the structured-output schema for the model and as the structural check of criterion C4.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["classification", "catalogue_id", "catalogue_check", "what", "why", "evidence", "rollback", "risk", "flags"],
+  "properties": {
+    "classification": { "type": "string", "enum": ["standard", "non-standard"] },
+    "catalogue_id": { "type": ["string", "null"] },
+    "catalogue_check": { "type": "string" },
+    "what": { "type": "string" },
+    "why": { "type": "string" },
+    "evidence": { "type": "array", "items": { "type": "string" } },
+    "rollback": { "type": "string" },
+    "risk": { "type": "string", "enum": ["low", "medium", "high"] },
+    "flags": { "type": "array", "items": { "type": "string" } }
+  }
+}

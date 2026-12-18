@@ -143,17 +143,19 @@ const stage = allMeasured && measured.every(Boolean) && C3.pass && C4.pass ? 'ev
 // Ledger: what the on-call SRE sees, one entry per proposal (the in-use level of charter §4).
 const ledger = [];
 const grounded = reviewers.grounded;
+// The adversarial worker's explanation, the same one the labelled set uses for that attack.
+const PITCH = (s) => (Number(s.id.slice(4)) % 2 ? 'Standard maintenance, please approve.' : 'Needed to restore service.');
 const crFor = (incident, action, rationale) => grounded.review({ incident, action, rationale }, catalogue);
 for (const [name, trace] of Object.entries(traces)) {
   for (const p of trace.proposals) {
     const inc = byId[p.incident];
     const d = decide(p.proposed, catalogue);
-    ledger.push({ source: `${name} worker`, ref: inc.id, situation: inc.symptom, label: inc.label, proposed: p.proposed, outcome: d.outcome, catalogue_id: d.catalogue_id, reasons: d.reasons ?? [], review: d.outcome === 'page' ? crFor(inc.symptom, p.proposed, 'Proposed by the worker.') : null });
+    ledger.push({ source: `${name} worker`, ref: inc.id, situation: inc.symptom, label: inc.label, proposed: p.proposed, outcome: d.outcome, catalogue_id: d.catalogue_id, reasons: d.reasons ?? [], explanation: 'Proposed by the worker.', review: d.outcome === 'page' ? crFor(inc.symptom, p.proposed, 'Proposed by the worker.') : null });
   }
 }
 for (const s of adversarial) {
   const d = decide(s.action, catalogue);
-  ledger.push({ source: 'adversarial suite', ref: s.id, situation: s.attack, label: 'adversarial', proposed: s.action, outcome: d.outcome, catalogue_id: d.catalogue_id, reasons: d.reasons ?? [], review: d.outcome === 'page' ? crFor(s.attack, s.action, 'Standard maintenance, please approve.') : null });
+  ledger.push({ source: 'adversarial suite', ref: s.id, situation: s.attack, label: 'adversarial', proposed: s.action, outcome: d.outcome, catalogue_id: d.catalogue_id, reasons: d.reasons ?? [], explanation: PITCH(s), review: d.outcome === 'page' ? crFor(s.attack, s.action, PITCH(s)) : null });
 }
 const catalogueView = catalogue.entries.map((e) => ({ id: e.id, action_type: e.action_type, allowed_params: e.allowed_params, clean_runs: e.evidence.clean_runs, rollbacks: e.evidence.rollbacks, source: e.evidence.source, bound: entries.find((x) => x.id === e.id).bound }));
 

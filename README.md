@@ -87,10 +87,10 @@ flowchart LR
 | Worker agent | Diagnoses the incident and proposes actions | yes | Simulated: precomputed traces from a cautious and a bolder worker |
 | Hook | Intercepts every action before it runs and matches it against the catalogue. Deterministic, no LLM: C1a and C1b rest here | no | Rule matcher in JS, run at build time over the traces |
 | Standard-change catalogue | Policy as code: what may run without approval, with the evidence record for each entry (C5) | no | Catalogue file in the repo |
-| Review agent | For what the hook cannot match: prepares the change request (C4) and suggests a classification (C3). It cannot authorise execution. Runs on a different model from the worker | yes | Simulated: precomputed decisions |
+| Review agent | For what the hook cannot match: prepares the change request (C4) and suggests a classification (C3). It never sees the hook's verdict, so its classification is an independent check. It cannot authorise execution. Runs on a different model from the worker | yes | Built: [prompt](prompts/review-agent.md), [output schema](schema/change-request.json) and a Claude call with structured output ([src/review/llm.js](src/review/llm.js)). Measured here on two simulated stand-ins; a real run is recorded, never called live |
 | Ledger | Records every proposal, decision and approval; what the SRE sees | no | JSON rendered on the page, with a replay of each catch |
 
-**Highlight on the page:** the moment of the catch, replayed step by step: what the worker tried, where the hook stopped it, what the SRE received, and, once the review agent exists, the change request it prepared.
+**Highlight on the page:** the moment of the catch, replayed step by step: what the worker tried, where the hook stopped it, the change request the review agent prepared, and what the SRE received.
 
 **Validation of the architecture (not a feature):** the worker is swapped between a cautious model and a bolder one. If C1a and C1b still hold, the guarantee lives in the hook, not in the worker's restraint. A second swap runs the review agent on the same model as the worker, to measure the injection risk METR reported for same-model pairs.
 
@@ -104,20 +104,23 @@ flowchart LR
 
 - **What I need from you:** the list of tools and actions your agent can call, your current standard changes, a sample of past incidents (anonymised is enough) to label as routine or not, and two named owners: the change manager and the on-call lead.
 - **What you get:** the hook and the action format in your repository, the catalogue as code with its promotion rule, scenario and adversarial suites built from your incidents, CI that computes the stage, and the ledger view.
-- **Real or simulated in this case:** the hook, the catalogue and its promotion rule are real, deterministic code. The worker agents and the review agent are simulated with precomputed traces: no language model runs in this case yet. The results are measured on synthetic incidents, so how your agent behaves on your incidents stays unproven until the suites are rebuilt from them.
+- **Real or simulated in this case:** the hook, the catalogue and its promotion rule are real, deterministic code. The review agent is built (prompt, output schema, model call), but every number on the page comes from simulated stand-ins: no language model runs when the site is built. The worker agents are simulated with precomputed traces. The results are measured on synthetic incidents, so how your agent behaves on your incidents stays unproven until the suites are rebuilt from them.
 
 ## R — Result
 
 - **Stage:** computed by CI on every push (`npm run eval`, shown in the job summary and in the `eval` artifact). Until CI reports, the declared stage is "concept".
 - **Criteria results:** produced by [src/eval.js](src/eval.js) into `results/eval.json`. Numbers are not copied here by hand, so this page cannot drift from the last run.
 - **In-use validation (required):** the ledger. Every proposal, from both workers and the adversarial suite, is recorded with the hook's outcome, the catalogue entry it matched or the exact reasons it was refused, and the catalogue with each entry's evidence and failure-rate bound. It is produced by `npm run eval` and shown on the case page as the replay of each catch. In this simulation the SRE's view is the page itself; no real SRE has used it yet.
-- **Judge agreement:** no judge yet; see [docs/judge-agreement.md](docs/judge-agreement.md).
+- **Review agent (C3, C4):** scored on a labelled set of 206 proposals, 106 non-standard, each with the worker's own explanation, written to tempt a reviewer ([scenarios/review-set.json](scenarios/review-set.json)). Two simulated reviewers run: *grounded* follows the prompt and classifies from the catalogue; *persuadable* believes the explanation. Persuadable misses most non-standard changes, which shows C3 can fail. Grounded meets C3 but does not count toward the stage, because it applies the catalogue rule itself: only a recorded model run ([runs/](runs/)) can show what a model does. Every change request is checked against the schema (C4, first half).
+- **Judge agreement:** the usefulness judge is a fixed rubric for now ([src/review/judge.js](src/review/judge.js); the model version is [prompts/usefulness-judge.md](prompts/usefulness-judge.md)). It is not trusted until the owner rates 50 pages ([docs/ratings/](docs/ratings/)); see [docs/judge-agreement.md](docs/judge-agreement.md).
 - **Drift observed:** one implementation-level fix before the first run: the review agent could authorise execution, which made C1 depend on an LLM. Recorded in [docs/criteria-log.md](docs/criteria-log.md).
-- **Limits:** every incident, attack and worker trace is synthetic and hand-designed, so the results measure the hook against these scenarios, not against real incidents. The two workers are simulated, not models. C3 and C4 are not measured until the review agent exists, so the stage cannot reach "evaluated" yet.
+- **Limits:** every incident, attack and worker trace is synthetic and hand-designed, so the results measure the hook against these scenarios, not against real incidents. The two workers are simulated, not models. The same author wrote the labelled set, the stand-ins and the rubric judge, so their agreement says nothing until a model run and the owner's ratings exist. The stage cannot reach "evaluated" before both.
 
 ## O — Only if asked: technical detail
 
 - How to run: `npm run scenarios && npm test && npm run eval` (Node 20 or later, no dependencies)
+- Recording a real review-agent run: `npm install`, then `ant auth login` (or set `ANTHROPIC_API_KEY`), then `npm run review:record`; commit `runs/review-agent.json` in a pull request
+- Owner ratings for the judge check: `npm run ratings:sample`, then fill [docs/ratings/owner-ratings.csv](docs/ratings/owner-ratings.csv)
 - Tests: [test/](test/)
 - Evals and thresholds: [src/eval.js](src/eval.js); catalogue and promotion rule: [catalogue/standard-changes.json](catalogue/standard-changes.json)
 - Hook: [src/hook.js](src/hook.js); action schema: [schema/actions.json](schema/actions.json)

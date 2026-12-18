@@ -8,7 +8,14 @@
   "scripts": {
     "scenarios": "node scripts/generate-scenarios.js",
     "test": "node --test test/*.test.js",
-    "eval": "node src/eval.js"
+    "eval": "node src/eval.js",
+    "review:record": "node scripts/record-review.js",
+    "ratings:sample": "node scripts/ratings-sample.js"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  }
 }

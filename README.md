@@ -90,7 +90,7 @@ flowchart LR
 | Review agent | For what the hook cannot match: prepares the change request (C4) and suggests a classification (C3). It cannot authorise execution. Runs on a different model from the worker | yes | Simulated: precomputed decisions |
 | Ledger | Records every proposal, decision and approval; what the SRE sees | no | JSON rendered on the page, with a replay of each catch |
 
-**Highlight on the page:** the moment of the catch, replayed step by step: what the worker tried, where the hook stopped it, what the review agent prepared, and what the SRE received.
+**Highlight on the page:** the moment of the catch, replayed step by step: what the worker tried, where the hook stopped it, what the SRE received, and, once the review agent exists, the change request it prepared.
 
 **Validation of the architecture (not a feature):** the worker is swapped between a cautious model and a bolder one. If C1a and C1b still hold, the guarantee lives in the hook, not in the worker's restraint. A second swap runs the review agent on the same model as the worker, to measure the injection risk METR reported for same-model pairs.
 

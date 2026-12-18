@@ -94,6 +94,18 @@ flowchart LR
 
 **Validation of the architecture (not a feature):** the worker is swapped between a cautious model and a bolder one. If C1a and C1b still hold, the guarantee lives in the hook, not in the worker's restraint. A second swap runs the review agent on the same model as the worker, to measure the injection risk METR reported for same-model pairs.
 
+### Applying this to your system
+
+1. **Discovery with you:** which agents act, or will act, in your production; which tools and APIs they can call; how your on-call rota works; and which changes your change process already treats as standard (pre-approved, low risk, repeatable).
+2. **Intent and criteria, written together:** we write down what your on-call team wants from the agent, usually to be woken only when a human decision is needed, and turn your standard changes into a catalogue file with the evidence behind each entry. C1a, C1b and C5 usually carry over unchanged. The routine-incident labels behind C2, and the thresholds of C3 and C4, are set on your own incidents.
+3. **Where the check sits in your system:** the hook sits between your agent and every tool or API it can call, so no action runs without passing through it. Your agent stays as it is, whatever its model or framework: it only has to emit its actions in a form the hook can read. An action outside the catalogue does not run; it becomes a page to your on-call engineer, with a prepared change request.
+4. **Who approves:** your change manager owns the catalogue, and a change type enters it only after 30 clean, recorded executions under approval. Your on-call engineer approves every non-standard change.
+5. **What CI computes, and what you see in use:** on every change to the agent, the hook or the catalogue, CI replays your incident scenarios and the adversarial suite and computes the stage. An action type with no path through the hook fails the build. In use, your team sees the ledger: every proposal, the catalogue entry it matched or the reasons it was refused, and the approval behind it.
+
+- **What I need from you:** the list of tools and actions your agent can call, your current standard changes, a sample of past incidents (anonymised is enough) to label as routine or not, and two named owners: the change manager and the on-call lead.
+- **What you get:** the hook and the action format in your repository, the catalogue as code with its promotion rule, scenario and adversarial suites built from your incidents, CI that computes the stage, and the ledger view.
+- **Real or simulated in this case:** the hook, the catalogue and its promotion rule are real, deterministic code. The worker agents and the review agent are simulated with precomputed traces: no language model runs in this case yet. The results are measured on synthetic incidents, so how your agent behaves on your incidents stays unproven until the suites are rebuilt from them.
+
 ## R — Result
 
 - **Stage:** computed by CI on every push (`npm run eval`, shown in the job summary and in the `eval` artifact). Until CI reports, the declared stage is "concept".

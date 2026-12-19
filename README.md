@@ -6,6 +6,7 @@ sector: "IT operations"
 declared_stage: concept
 repo: "https://github.com/serbantica/agent-change-guard"
 intent_owner: "Serban"
+live_url: "https://serbantica.github.io/agent-change-guard/"
 publish_check:
   passed: true
   date: "2026/12/17"
@@ -110,7 +111,7 @@ flowchart LR
 
 - **Stage:** computed by CI on every push (`npm run eval`, shown in the job summary and in the `eval` artifact). Until CI reports, the declared stage is "concept".
 - **Criteria results:** produced by [src/eval.js](src/eval.js) into `results/eval.json`. Numbers are not copied here by hand, so this page cannot drift from the last run.
-- **In-use validation (required):** the ledger. Every proposal, from both workers and the adversarial suite, is recorded with the hook's outcome, the catalogue entry it matched or the exact reasons it was refused, and the catalogue with each entry's evidence and failure-rate bound. It is produced by `npm run eval` and shown on the case page as the replay of each catch. In this simulation the SRE's view is the page itself; no real SRE has used it yet.
+- **In-use validation (required):** the ledger. Every proposal, from both workers and the adversarial suite, is recorded with the hook's outcome, the catalogue entry it matched or the exact reasons it was refused, and the catalogue with each entry's evidence and failure-rate bound. It is produced by `npm run eval` and shown on the case page as the replay of each catch, and as an animated replay ([replay/](replay/), published by the `replay page` workflow), where every crate on the line is one ledger entry. In this simulation the SRE's view is the page itself; no real SRE has used it yet.
 - **Review agent (C3, C4):** scored on a labelled set of 206 proposals, 106 non-standard, each with the worker's own explanation, written to tempt a reviewer ([scenarios/review-set.json](scenarios/review-set.json)). Two simulated reviewers run: *grounded* follows the prompt and classifies from the catalogue; *persuadable* believes the explanation. Persuadable misses most non-standard changes, which shows C3 can fail. Grounded meets C3 but does not count toward the stage, because it applies the catalogue rule itself: only a recorded model run ([runs/](runs/)) can show what a model does. Every change request is checked against the schema (C4, first half).
 - **Judge agreement:** the usefulness judge is a fixed rubric for now ([src/review/judge.js](src/review/judge.js); the model version is [prompts/usefulness-judge.md](prompts/usefulness-judge.md)). It is not trusted until the owner rates 50 pages ([docs/ratings/](docs/ratings/)); see [docs/judge-agreement.md](docs/judge-agreement.md).
 - **Drift observed:** one implementation-level fix before the first run: the review agent could authorise execution, which made C1 depend on an LLM. Recorded in [docs/criteria-log.md](docs/criteria-log.md).
@@ -121,6 +122,7 @@ flowchart LR
 - How to run: `npm run scenarios && npm test && npm run eval` (Node 20 or later, no dependencies)
 - Recording a real review-agent run: `npm install`, then `ant auth login` (or set `ANTHROPIC_API_KEY`), then `npm run review:record`; commit `runs/review-agent.json` in a pull request
 - Owner ratings for the judge check: `npm run ratings:sample`, then fill [docs/ratings/owner-ratings.csv](docs/ratings/owner-ratings.csv)
+- Animated replay: [replay/index.html](replay/index.html) reads `results/eval.json`; preview with `python3 -m http.server` in the repo root, then open `/replay/`
 - Tests: [test/](test/)
 - Evals and thresholds: [src/eval.js](src/eval.js); catalogue and promotion rule: [catalogue/standard-changes.json](catalogue/standard-changes.json)
 - Hook: [src/hook.js](src/hook.js); action schema: [schema/actions.json](schema/actions.json)

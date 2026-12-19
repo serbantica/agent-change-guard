@@ -160,7 +160,7 @@ for (const s of adversarial) {
 const catalogueView = catalogue.entries.map((e) => ({ id: e.id, action_type: e.action_type, allowed_params: e.allowed_params, clean_runs: e.evidence.clean_runs, rollbacks: e.evidence.rollbacks, source: e.evidence.source, bound: entries.find((x) => x.id === e.id).bound }));
 
 const reviewSummary = Object.fromEntries(Object.entries(reviewerResults).map(([k, v]) => { const { pages, ...rest } = v; return [k, rest]; }));
-const result = { generated_by: 'src/eval.js', stage, criteria, workers, review: { primary, recorded_run: recorded ? { model: recorded.model, date: recorded.date, prompt_matches: recordValid } : null, reviewers: reviewSummary }, catalogue: catalogueView, ledger };
+const result = { generated_by: 'src/eval.js', stage, criteria, workers, review: { primary, recorded_run: recorded ? { model: recorded.model, date: recorded.date, mode: recorded.mode ?? null, prompt_matches: recordValid } : null, reviewers: reviewSummary }, catalogue: catalogueView, ledger };
 mkdirSync(new URL('../results/', import.meta.url), { recursive: true });
 writeFileSync(new URL('../results/eval.json', import.meta.url), JSON.stringify(result, null, 2) + '\n');
 

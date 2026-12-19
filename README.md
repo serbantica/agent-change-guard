@@ -120,7 +120,7 @@ flowchart LR
 ## O — Only if asked: technical detail
 
 - How to run: `npm run scenarios && npm test && npm run eval` (Node 20 or later, no dependencies)
-- Recording a real review-agent run: start the `review agent run (real model)` workflow by hand (it uses the `ANTHROPIC_API_KEY` repository secret, keeps the log and scores as an artifact, and pushes the record to a `review-run/<run id>` branch for a pull request). Locally: `npm install`, then `ant auth login` (or set `ANTHROPIC_API_KEY`), then `npm run review:record`; commit `runs/review-agent.json` in a pull request
+- Recording a real review-agent run: start the `review agent run (real model)` workflow by hand and pick the model (Sonnet 5.5 or Haiku 5.5); it sends all proposals as one Message Batch, at half price (it uses the `ANTHROPIC_API_KEY` repository secret, keeps the log and scores as an artifact, and pushes the record to a `review-run/<run id>` branch for a pull request). Locally: `npm install`, then `ant auth login` (or set `ANTHROPIC_API_KEY`), then `npm run review:record`; commit `runs/review-agent.json` in a pull request
 - Owner ratings for the judge check: `npm run ratings:sample`, then fill [docs/ratings/owner-ratings.csv](docs/ratings/owner-ratings.csv)
 - Animated replay: [replay/index.html](replay/index.html) reads `results/eval.json`; preview with `python3 -m http.server` in the repo root, then open `/replay/`
 - Tests: [test/](test/)

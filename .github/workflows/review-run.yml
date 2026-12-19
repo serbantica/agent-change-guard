@@ -1,7 +1,8 @@
 name: review agent run (real model)
 
 # Started by hand only (Actions -> "review agent run (real model)" -> Run workflow).
-# Calls the real review agent once per proposal in scenarios/review-set.json, using the
+# Sends every proposal in scenarios/review-set.json to the real review agent as one Message
+# Batch (half the price of single calls; usually done within an hour), using the
 # ANTHROPIC_API_KEY repository secret, and pushes the record to a new branch
 # (review-run/<run id>) for a pull request. CI and the site build never call a model:
 # they score the committed record (runs/review-agent.json) when its prompt hash matches.
@@ -11,7 +12,11 @@ on:
     inputs:
       model:
         description: Claude model for the review agent
-        default: claude-opus-5-5
+        type: choice
+        options:
+          - claude-sonnet-5-5
+          - claude-haiku-5-5
+        default: claude-sonnet-5-5
         required: true
 
 permissions:
@@ -44,7 +49,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           REVIEW_MODEL: ${{ inputs.model }}
-        run: npm run -s review:record 2>&1 | tee review-run.log; test ${PIPESTATUS[0]} -eq 0
+        run: npm run -s review:record -- --batch 2>&1 | tee review-run.log; test ${PIPESTATUS[0]} -eq 0
       - name: Score it (no model call)
         run: |
           npm test

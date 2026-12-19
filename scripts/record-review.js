@@ -19,4 +19,11 @@ for (const p of proposals) {
 }
 const record = { model: MODEL, date: new Date().toISOString().slice(0, 10), prompt_sha256_12: promptHash(), outputs };
 writeFileSync(new URL('../runs/review-agent.json', import.meta.url), JSON.stringify(record, null, 2) + '\n');
-console.log(`\nrecorded ${outputs.length} outputs (${outputs.filter((o) => o.error).length} errors) with ${MODEL}`);
+const errors = outputs.filter((o) => o.error).length;
+const served = [...new Set(outputs.map((o) => o.model).filter(Boolean))];
+console.log(`\nrecorded ${outputs.length} outputs (${errors} errors) with ${MODEL}; served by: ${served.join(', ') || 'none'}`);
+// A run where every call failed (no key, no credit, wrong model) says nothing about the agent.
+if (errors === outputs.length) {
+  console.error('every call failed; not keeping this record');
+  process.exit(1);
+}

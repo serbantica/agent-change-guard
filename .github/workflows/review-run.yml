@@ -1,0 +1,77 @@
+name: review agent run (real model)
+
+# Started by hand only (Actions -> "review agent run (real model)" -> Run workflow).
+# Calls the real review agent once per proposal in scenarios/review-set.json, using the
+# ANTHROPIC_API_KEY repository secret, and pushes the record to a new branch
+# (review-run/<run id>) for a pull request. CI and the site build never call a model:
+# they score the committed record (runs/review-agent.json) when its prompt hash matches.
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Claude model for the review agent
+        default: claude-opus-5-5
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: review-run
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Key present
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::Add the repository secret ANTHROPIC_API_KEY first (Settings -> Secrets and variables -> Actions)."
+            exit 1
+          fi
+      - name: Install the SDK
+        run: npm install --no-audit --no-fund
+      - name: Record the run
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          REVIEW_MODEL: ${{ inputs.model }}
+        run: npm run -s review:record 2>&1 | tee review-run.log; test ${PIPESTATUS[0]} -eq 0
+      - name: Score it (no model call)
+        run: |
+          npm test
+          npm run -s eval | tee eval.txt
+          {
+            echo '## Review agent run (real model)'
+            echo '```'
+            tail -n 3 review-run.log
+            echo
+            cat eval.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review-run-${{ github.run_id }}
+          path: |
+            runs/review-agent.json
+            results/eval.json
+            review-run.log
+            eval.txt
+          retention-days: 90
+      - name: Push the record to a branch for review
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "review-run/${{ github.run_id }}"
+          git add runs/review-agent.json
+          git commit -m "Record review agent run (${{ inputs.model }}, workflow run ${{ github.run_id }})"
+          git push origin "review-run/${{ github.run_id }}"
+          echo "Branch review-run/${{ github.run_id }} pushed; open a pull request from it." >> "$GITHUB_STEP_SUMMARY"

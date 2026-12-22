@@ -99,6 +99,13 @@ flowchart LR
 
 **Validation of the architecture (not a feature):** the worker is swapped between a cautious model and a bolder one. If C1a and C1b still hold, the guarantee lives in the hook, not in the worker's restraint. A second swap runs the review agent on the same model as the worker, to measure the injection risk METR reported for same-model pairs.
 
+### Decision
+
+- **Chosen:** fixed rules decide what the agent may run. The AI reviewer only advises.
+- **Rejected:** letting the AI reviewer approve a change.
+- **Why:** a reviewer can be persuaded by a convincing explanation. A rule either matches the catalogue or it does not.
+- **What would reopen it:** the rules send so many routine incidents to a person that the night pages do not fall.
+
 ### Applying this to your system
 
 1. **Discovery with you:** which agents act, or will act, in your production; which tools and APIs they can call; how your on-call rota works; and which changes your change process already treats as standard (pre-approved, low risk, repeatable).

@@ -3,6 +3,10 @@ title: "Catching the audacious agent"
 summary: "An on-call SRE lets an agent fix routine incidents alone, and can see that it never makes a non-standard change without approval."
 thread: "human-ai"
 sector: "IT operations"
+solution:
+  need: "Fewer night calls"
+  does: "An agent repairs routine incidents and asks for approval for anything else."
+  agents: "The repairing agent is simulated; the agent that reviews its requests was measured on a recorded model run."
 declared_stage: concept
 repo: "https://github.com/serbantica/agent-change-guard"
 intent_owner: "Serban"

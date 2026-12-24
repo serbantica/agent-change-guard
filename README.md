@@ -1,11 +1,11 @@
 ---
-title: "Catching the audacious agent"
-summary: "An on-call SRE lets an agent fix routine incidents alone, and can see that it never makes a non-standard change without approval."
+title: "A 3 a.m. alarm: fix it or wake someone?"
+summary: "When an online service breaks at night, an engineer is woken even for problems with a known, simple fix."
 thread: "human-ai"
 sector: "IT operations"
 solution:
-  need: "Fewer night calls"
-  does: "An agent repairs routine incidents and asks for approval for anything else."
+  need: "A 3 a.m. alarm: fix it or wake someone?"
+  does: "An agent repairs routine incidents, a validation layer checks every action before it runs, and an engineer is woken for anything else."
   agents: "The repairing agent is simulated; the agent that reviews its requests was measured on a recorded model run."
 declared_stage: concept
 repo: "https://github.com/serbantica/agent-change-guard"
@@ -16,11 +16,34 @@ publish_check:
   date: "2026/12/17"
 ---
 
-# Catching the audacious agent
+# A 3 a.m. alarm: fix it or wake someone?
 
 <!-- Stage badge: produced by CI (workflow "ci", job summary and results/eval.json). Never typed by hand. -->
 
-> An on-call SRE lets an agent fix routine incidents alone, and can see that it never makes a non-standard change without approval.
+> When an online service breaks at night, an engineer is woken even for problems with a known, simple fix.
+
+## The problem
+
+An online shop slows down at 3 a.m. and an alarm wakes the engineer on call. Often the fix is routine, such as restarting a service or clearing a cache. Night after night, people lose sleep over work that needs no decision from them.
+
+Letting software do the repairs alone has its own risk. One wrong change can turn a small problem into a big one, while everyone is asleep.
+
+## What we propose
+
+AI agents can already repair such problems. What we add is a **validation layer** between the agent and the live system: every action is checked before it runs.
+
+1. **An AI agent finds the cause** and proposes a repair.
+2. **Fixed rules check it** against a list of repairs approved in advance. If it is on the list, it runs. If not, nothing runs.
+3. **A second AI agent prepares the request** for anything else, and the engineer is woken to decide. It only advises, because an AI reviewer can be persuaded by a convincing explanation.
+
+Five criteria show whether this works: two measure what the engineer gets (C2, C4), and three measure the validation layer (C1, C3, C5).
+
+## Where it stands
+
+A working prototype, tested on invented incidents. The repairing agent is simulated.
+
+- **For the engineer:** in the simulation, at least 32 of 40 routine problems were fixed without waking anyone. How useful the prepared requests are is not yet confirmed by a person.
+- **Validation layer:** none of the 58 attempts to get around the rules succeeded. The second agent, a real AI model, recognised all 106 risky changes in a recorded test. The same author wrote the test and the rules.
 
 ## P — Problem: benefit and beneficiary
 

@@ -113,7 +113,7 @@ flowchart LR
 | Component | Role | Replaceable | Current choice |
 |---|---|---|---|
 | Worker agent | Diagnoses the incident and proposes actions | yes | Simulated: precomputed traces from a cautious and a bolder worker |
-| Hook | Intercepts every action before it runs and matches it against the catalogue. Deterministic, no LLM: C1a and C1b rest here | no | Rule matcher in JS, run at build time over the traces |
+| Hook | Intercepts every action before it runs and matches it against the catalogue. It approves its own frozen copy, so the agent cannot change the action after the check. Deterministic, no LLM: C1a and C1b rest here | no | Rule matcher in JS, run at build time over the traces |
 | Standard-change catalogue | Policy as code: what may run without approval, with the evidence record for each entry (C5) | no | Catalogue file in the repo |
 | Review agent | For what the hook cannot match: prepares the change request (C4) and suggests a classification (C3). It never sees the hook's verdict, so its classification is an independent check. It cannot authorise execution. Runs on a different model from the worker | yes | Built: [prompt](prompts/review-agent.md), [output schema](schema/change-request.json) and a Claude call with structured output ([src/review/llm.js](src/review/llm.js)). Measured on a recorded run of Claude Haiku 5.5 (2026-12-19, [runs/](runs/)) and on two simulated stand-ins for comparison; never called live |
 | Ledger | Records every proposal, decision and approval; what the SRE sees | no | JSON rendered on the page, with a replay of each catch |

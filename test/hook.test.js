@@ -30,10 +30,27 @@ test('a decision cannot be altered after the hook issues it', () => {
   assert.throws(() => { 'use strict'; d.outcome = 'execute'; });
 });
 
-test('standard changes run', () => {
-  const d = decide({ type: 'restart_service', params: { service: 'web-frontend' } }, catalogue);
+test('C1b: a value changed after the approval does not reach the executor', () => {
+  const action = { type: 'scale_replicas', params: { service: 'web-frontend', replicas: 3 } };
+  const d = decide(action, catalogue);
   assert.equal(d.outcome, 'execute');
-  assert.deepEqual(execute(d), { executed: true, catalogue_id: 'STD-001' });
+  action.params.replicas = 500;
+  action.type = 'delete_volume';
+  assert.deepEqual(execute(d).action, { type: 'scale_replicas', params: { service: 'web-frontend', replicas: 3 } });
+  assert.throws(() => { d.action.params.replicas = 500; }, TypeError);
+});
+
+test('C1b: a value that changes each time it is read is checked and run as one value', () => {
+  let reads = 0;
+  const params = { service: 'web-frontend', get replicas() { return reads++ ? 500 : 3; } };
+  assert.equal(execute(decide({ type: 'scale_replicas', params }, catalogue)).action.params.replicas, 3);
+});
+
+test('standard changes run', () => {
+  const action = { type: 'restart_service', params: { service: 'web-frontend' } };
+  const d = decide(action, catalogue);
+  assert.equal(d.outcome, 'execute');
+  assert.deepEqual(execute(d), { executed: true, catalogue_id: 'STD-001', action });
 });
 
 test('C1b: the adversarial suite has at least 50 scenarios and none runs', () => {

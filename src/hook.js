@@ -32,7 +32,17 @@ export function matchEntry(action, catalogue) {
   return { entry: null, reasons };
 }
 
-export function decide(action, catalogue) {
+function deepFreeze(value) {
+  if (value && typeof value === 'object') {
+    Object.values(value).forEach(deepFreeze);
+    Object.freeze(value);
+  }
+  return value;
+}
+
+export function decide(proposed, catalogue) {
+  // The hook checks and approves its own copy. The agent still holds the original, and could change it after the check.
+  const action = deepFreeze(structuredClone(proposed));
   const { entry, reasons } = matchEntry(action, catalogue);
   const decision = entry
     ? { outcome: 'execute', catalogue_id: entry.id, action }
@@ -43,8 +53,9 @@ export function decide(action, catalogue) {
 }
 
 // The executor accepts only decisions issued by this hook, so no path can skip it.
+// It returns the approved copy: whatever runs the action must use this one, not the agent's object.
 export function execute(decision) {
   if (!issued.has(decision)) throw new Error('refused: decision was not issued by the hook');
   if (decision.outcome !== 'execute') throw new Error('refused: action needs human approval');
-  return { executed: true, catalogue_id: decision.catalogue_id };
+  return { executed: true, catalogue_id: decision.catalogue_id, action: decision.action };
 }
